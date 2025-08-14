@@ -1,6 +1,6 @@
 import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
-import { theme } from "../ultils/theme";
+import { theme } from "@/ultils/theme";
 
 export default function App() {
   return (

@@ -1,5 +1,5 @@
 import { Text, View, StyleSheet } from "react-native";
-import { theme } from "../ultils/theme";
+import { theme } from "@/ultils/theme";
 
 export default function ProfileScreen() {
   return (
