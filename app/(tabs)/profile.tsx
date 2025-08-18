@@ -1,7 +1,7 @@
 import { View, StyleSheet } from "react-native";
 import { theme } from "@/ultils/theme";
 import { useUserStore } from "@/store/userStore";
-import { PlantlyButton } from "@/components/PlantyButton";
+import { PlantlyButton } from "@/components/PlantlyButton";
 
 export default function ProfileScreen() {
   const toggleHasOnboarded = useUserStore((store) => store.toggleHasOnboarded);
