@@ -1,7 +1,8 @@
-import { View, StyleSheet, Button } from "react-native";
+import { View, StyleSheet } from "react-native";
 import { theme } from "@/ultils/theme";
 import { useRouter } from "expo-router";
 import { useUserStore } from "@/store/userStore";
+import { PlantlyButton } from "@/components/PlantyButton";
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -14,7 +15,7 @@ export default function OnboardingScreen() {
 
   return (
     <View style={styles.container}>
-      <Button title="Let me in" onPress={handlePress} />
+      <PlantlyButton title="Let me in" onPress={handlePress} />
     </View>
   );
 }
