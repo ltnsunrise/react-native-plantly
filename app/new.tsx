@@ -3,8 +3,9 @@ import {
   StyleSheet,
   TextInput,
   Alert,
-  ScrollView,
   View,
+  Platform,
+  TouchableOpacity,
 } from "react-native";
 import { PlantlyButton } from "@/components/PlantlyButton";
 import { useState } from "react";
@@ -13,12 +14,31 @@ import { theme } from "@/ultils/theme";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { useRouter } from "expo-router";
 import { usePlantStore } from "@/store/plantsStore";
+import * as ImagePicker from "expo-image-picker";
 
 export default function NewScreen() {
   const router = useRouter();
   const addPlant = usePlantStore((state) => state.addPlant);
   const [name, setName] = useState<string>();
   const [days, setDays] = useState<string>();
+  const [imageUri, setImageUri] = useState<string>();
+
+  const handleChooseImage = async () => {
+    if (Platform.OS === "web") {
+      return;
+    }
+
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled) {
+      setImageUri(result.assets[0].uri);
+    }
+  };
 
   const handleSubmit = () => {
     if (!name) {
@@ -39,8 +59,8 @@ export default function NewScreen() {
       );
     }
 
-    addPlant(name, Number(days));
-    // The default behaviour of the underlying library has changed. If you are using Expo Router 4+ (which depends on React Navigation 7+), use router.back() here instead. More info: https://reactnavigation.org/docs/upgrading-from-6.x/#the-navigate-method-no-longer-goes-back-use-popto-instead
+    addPlant(name, Number(days), imageUri);
+    // The default behaviour of the underlying library has changed. If you are using Expo Router 4 (which depends on React Navigation 7), use router.back() here instead. More info: https://reactnavigation.org/docs/upgrading-from-6.x/#the-navigate-method-no-longer-goes-back-use-popto-instead
     router.navigate("/");
   };
 
@@ -50,9 +70,13 @@ export default function NewScreen() {
       contentContainerStyle={styles.contentContainer}
       keyboardShouldPersistTaps="handled"
     >
-      <View style={styles.centered}>
-        <PlantlyImage />
-      </View>
+      <TouchableOpacity
+        style={styles.centered}
+        onPress={handleChooseImage}
+        activeOpacity={0.8}
+      >
+        <PlantlyImage imageUri={imageUri} />
+      </TouchableOpacity>
       <Text style={styles.label}>Name</Text>
       <TextInput
         value={name}
